@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div>
+          <div class="brand-name">AI Study Planner</div>
+          <div class="brand-sub">Plan smarter, study faster</div>
+        </div>
+      </div>
+      <button id="btnTry" class="btn btn-primary">Try demo</button>
+    </header>
+
+    <main class="grid">
+      <section class="card hero">
+        <h1>Generate your study plan in minutes</h1>
+        <p>
+          Enter what you’re studying and we’ll produce a structured plan you can follow.
+          This is a lightweight demo UI (no backend required).
+        </p>
+        <div class="hero-steps" aria-label="How it works">
+          <div class="step">
+            <div class="dot">1</div>
+            <div>
+              <div class="step-title">Add your subjects</div>
+              <div class="step-desc">Pick topics and estimated effort.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">2</div>
+            <div>
+              <div class="step-title">Choose your timeframe</div>
+              <div class="step-desc">Start date and end date.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">3</div>
+            <div>
+              <div class="step-title">Get a plan</div>
+              <div class="step-desc">Daily tasks, focus blocks, and review.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card formCard" aria-label="Study planner form">
+        <form id="plannerForm">
+          <div class="formRow">
+            <label for="goal">Primary goal</label>
+            <select id="goal" name="goal" required>
+              <option value="exam">Exam preparation</option>
+              <option value="course">Finish course</option>
+              <option value="project">Project / assignment</option>
+            </select>
+          </div>
+
+          <div class="formRow">
+            <label for="subjects">Subjects (comma-separated)</label>
+            <input id="subjects" name="subjects" type="text" placeholder="e.g., Math, Biology, Chemistry" required />
+          </div>
+
+          <div class="formRow twoCol">
+            <div>
+              <label for="startDate">Start date</label>
+              <input id="startDate" name="startDate" type="date" required />
+            </div>
+            <div>
+              <label for="endDate">End date</label>
+              <input id="endDate" name="endDate" type="date" required />
+            </div>
+          </div>
+
+          <div class="formRow twoCol">
+            <div>
+              <label for="hoursPerDay">Hours per day</label>
+              <input id="hoursPerDay" name="hoursPerDay" type="number" min="1" max="12" step="0.5" value="2" required />
+            </div>
+            <div>
+              <label for="daysPerWeek">Days per week</label>
+              <input id="daysPerWeek" name="daysPerWeek" type="number" min="1" max="7" value="5" required />
+            </div>
+          </div>
+
+          <div class="formRow">
+            <label for="difficulty">Difficulty level</label>
+            <select id="difficulty" name="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="formRow">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Any special constraints, weak areas, or milestones..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button id="btnGenerate" class="btn btn-primary" type="submit">Generate plan</button>
+            <button id="btnReset" class="btn btn-ghost" type="button">Reset</button>
+          </div>
+
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card resultsCard" aria-label="Generated plan">
+        <div class="resultsHeader">
+          <div>
+            <div class="resultsTitle">Your plan</div>
+            <div class="resultsSub">Daily schedule + focus/review blocks</div>
+          </div>
+          <div class="pill" id="planMeta">—</div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Results tabs">
+          <button class="tab isActive" type="button" data-tab="daily" role="tab" aria-selected="true">Daily</button>
+          <button class="tab" type="button" data-tab="summary" role="tab" aria-selected="false">Summary</button>
+        </div>
+
+        <div class="tabPanel isActive" id="tab-daily" role="tabpanel">
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+
+        <div class="tabPanel" id="tab-summary" role="tabpanel">
+          <div class="summary" id="summary"></div>
+        </div>
+
+        <div class="bottomActions">
+          <button id="btnExport" class="btn btn-ghost" type="button">Export as .txt</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Demo UI • Runs fully in your browser.</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
